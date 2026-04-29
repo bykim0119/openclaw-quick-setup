@@ -1,0 +1,44 @@
+{
+  "name": "openclaw-quick-setup",
+  "version": "0.5.2",
+  "description": "Detect & fix setup-time silent failures in OpenClaw via /quick-setup slash command. 5 detect rules + 4 apply targets + rollback.",
+  "type": "module",
+  "main": "index.ts",
+  "files": [
+    "index.ts",
+    "openclaw.plugin.json",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "openclaw",
+    "openclaw-plugin",
+    "runtime-slash",
+    "diagnostics",
+    "discord",
+    "setup",
+    "memory-search",
+    "embedding"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bykim0119/openclaw-quick-setup.git"
+  },
+  "bugs": {
+    "url": "https://github.com/bykim0119/openclaw-quick-setup/issues"
+  },
+  "homepage": "https://github.com/bykim0119/openclaw-quick-setup#readme",
+  "engines": {
+    "node": ">=20"
+  },
+  "peerDependencies": {
+    "openclaw": ">=2026.4.21"
+  },
+  "openclaw": {
+    "extensions": [
+      "./index.ts"
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "openclaw-quick-setup",
+  "enabledByDefault": true,
+  "name": "Quick Setup",
+  "description": "Diagnose & fix setup-time silent failures (5 rules; v0.5.2 supports apply for ghost-default + binding rules + embedding provider).",
+  "commandAliases": [
+    {
+      "name": "quick-setup",
+      "kind": "runtime-slash"
+    }
+  ],
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  }
+}
