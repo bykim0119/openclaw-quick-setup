@@ -30,7 +30,7 @@ Then restart your gateway. The plugin registers a single slash command, `/quick-
 | `binding-missing-account-id` | `bindings[].match.accountId` missing in a multi-account channel → silent fallback to default agent |
 | `binding-unregistered-agent` | `bindings[].agentId` not in `agents.list` → binding silently no-ops |
 | `ghost-default-account` | `channels.<ch>.accounts.default` coexists with named accounts (residue from top-level policy normalization) |
-| `embedding-provider-credentials` | `memorySearch.provider` has no usable credentials → auto-pick crashes indexing or silently degrades to FTS-only |
+| `embedding-provider-credentials` | `memorySearch.provider` has no usable credentials. Bedrock auto-pick was fixed upstream in 2026.4.24; this rule still covers other remote providers (openai/gemini/voyage/mistral), `local`/`modelPath` misconfig, and pre-2026.4.24 deployments |
 | `plugin-install-path-issue` | `plugins.installs.<id>` path missing or custom → broken on next openclaw upgrade |
 
 Each WARN line includes a copy-pasteable `Fix: /quick-setup apply ...` syntax.
@@ -54,7 +54,7 @@ Each WARN line includes a copy-pasteable `Fix: /quick-setup apply ...` syntax.
 
 Two real silent-failure classes that motivated the plugin:
 
-1. **Embedding auto-pick crash (gap 1).** When `memorySearch.provider="auto"` (default) and no credentials are detectable, OpenClaw's auto-pick may settle on Bedrock and fail with `CredentialsProviderError`, or silently degrade memory search to FTS-only. The user never sees a configuration error — just gradually missing memory hits. Tracked upstream as openclaw#71143; the proposed fix (PR openclaw#71245) was rejected by maintainers, so external solutions are needed.
+1. **Embedding auto-pick crash (gap 1).** When `memorySearch.provider="auto"` (default) and no credentials are detectable, OpenClaw's auto-pick used to settle on Bedrock and either fail with `CredentialsProviderError` on the first embed call or silently degrade memory search to FTS-only. **OpenClaw 2026.4.24 fixed this for Bedrock specifically** (openclaw#71143 / PR openclaw#71245) — auto-pick now skips Bedrock when AWS credentials are missing and surfaces an actionable error. This rule remains useful for: (a) other remote providers (openai/gemini/voyage/mistral) where similar lazy-credential failures can occur, (b) `local` provider with missing `modelPath`, (c) deployments still on ≤ 2026.4.23. And even with the upstream fix in place, `apply embedding-provider-credentials` collapses "edit config → restart" into a single slash command with rollback.
 
 2. **Multi-account binding traps (gap 2).** In a multi-account channel (e.g., two Discord bots in one guild), omitting `match.accountId` causes binding to silently route to the default agent. Reported across channels — Discord (#56051), Feishu (#39382), QQBot (#69546) — but no automated detector exists, only docs.
 
