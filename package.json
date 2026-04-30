@@ -24,7 +24,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/bykim0119/openclaw-quick-setup.git"
+    "url": "git+https://github.com/bykim0119/openclaw-quick-setup.git"
   },
   "bugs": {
     "url": "https://github.com/bykim0119/openclaw-quick-setup/issues"
